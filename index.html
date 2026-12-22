@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a26">
+  <title>Joyeux Noël ✨</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --pine: #102a26;
+      --cream: #fff8e9;
+      --gold: #f5d28a;
+      --red: #c65c52;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 92%, rgba(115, 145, 105, .2), transparent 42%),
+        radial-gradient(ellipse at 50% -15%, #31524a, transparent 62%),
+        var(--pine);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button { font: inherit; }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 38px 20px 24px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font: 600 .72rem/1.4 system-ui, sans-serif;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: -.055em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, .2);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 430px;
+      margin: 20px 0 0;
+      color: rgba(255, 248, 233, .76);
+      font: 400 1rem/1.7 system-ui, sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: min(390px, 85vw);
+      height: 295px;
+      margin: 12px 0 2px;
+    }
+
+    .halo {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      width: 245px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(245, 210, 138, .09);
+      filter: blur(26px);
+      transform: translateX(-50%);
+    }
+
+    .tree {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      width: 250px;
+      height: 275px;
+      transform: translateX(-50%);
+      animation: sway 5s ease-in-out infinite;
+      transform-origin: 50% 100%;
+      pointer-events: none;
+    }
+
+    .tree-art {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .2));
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      z-index: 2;
+      top: -4px;
+      left: 50%;
+      color: #ffe6a6;
+      font-size: 37px;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 132, .85));
+      transform: translateX(-50%);
+      animation: twinkle 2s ease-in-out infinite alternate;
+    }
+
+    .ornament {
+      position: absolute;
+      z-index: 3;
+      width: 13px;
+      height: 13px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: inset -2px -2px 3px rgba(0, 0, 0, .2), 0 0 10px rgba(245, 210, 138, .2);
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .ornament:hover, .ornament:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px;
+      box-shadow: 0 0 18px var(--gold);
+      transform: scale(1.35);
+    }
+
+    .ornament:nth-of-type(even) { background: var(--gold); }
+    .o1 { top: 88px; left: 104px; }
+    .o2 { top: 117px; right: 93px; }
+    .o3 { top: 149px; left: 72px; }
+    .o4 { top: 169px; right: 71px; }
+    .o5 { top: 196px; left: 111px; }
+    .o6 { top: 213px; right: 112px; }
+    .o7 { top: 142px; left: 157px; }
+
+    .lights-off .ornament {
+      background: #61736b;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .lights-off .tree-art .garland,
+    .lights-off .tree-art .bulbs { opacity: .16; }
+
+    .ornament:nth-of-type(3n) { animation: twinkle 1.4s ease-in-out infinite alternate; }
+
+    .gift {
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      font-size: 52px;
+      filter: drop-shadow(0 7px 8px rgba(0, 0, 0, .18));
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    .gift.gift-small {
+      right: auto;
+      bottom: 11px;
+      left: 27px;
+      font-size: 39px;
+      animation-delay: -1s;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .button {
+      min-height: 49px;
+      padding: 0 21px;
+      border: 1px solid rgba(245, 210, 138, .56);
+      border-radius: 999px;
+      color: var(--cream);
+      background: rgba(255, 255, 255, .055);
+      cursor: pointer;
+      font: 600 .88rem/1 system-ui, sans-serif;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    .button:hover { background: rgba(255, 255, 255, .13); transform: translateY(-2px); }
+    .button:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+    .button.primary {
+      border-color: var(--gold);
+      color: #263d30;
+      background: var(--gold);
+    }
+
+    .button.primary:hover { background: #ffe4a8; }
+
+    .message {
+      min-height: 30px;
+      margin: 16px 0 0;
+      color: var(--gold);
+      font: italic 1.05rem/1.5 Georgia, serif;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .4s, transform .4s;
+    }
+
+    .message.visible { opacity: 1; transform: translateY(0); }
+
+    .celebration {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .celebration::before {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(255, 232, 175, .24), transparent 58%);
+      content: "";
+      opacity: 0;
+    }
+
+    .celebration.active::before { animation: celebration-flash .8s ease-out both; }
+
+    .celebration-particle {
+      position: absolute;
+      width: 7px;
+      height: 13px;
+      border-radius: 2px;
+      background: var(--particle-color);
+      box-shadow: 0 0 9px color-mix(in srgb, var(--particle-color), transparent 35%);
+      animation: firework 1.35s cubic-bezier(.14, .72, .3, 1) both;
+    }
+
+    .celebration-particle.is-star {
+      width: auto;
+      height: auto;
+      background: none;
+      box-shadow: none;
+      color: var(--particle-color);
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .snowglobe-section {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .snowglobe {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .snowglobe:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 7px;
+      border-radius: 50%;
+    }
+
+    .globe-glass {
+      position: relative;
+      display: block;
+      width: 172px;
+      height: 172px;
+      overflow: hidden;
+      border: 1px solid rgba(231, 244, 243, .75);
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 29% 20%, rgba(255, 255, 255, .54), transparent 20%),
+        linear-gradient(160deg, #96bdc9 0%, #557f88 47%, #294e4a 100%);
+      box-shadow:
+        inset 9px 5px 22px rgba(255, 255, 255, .22),
+        inset -12px -10px 24px rgba(9, 31, 35, .35),
+        0 0 32px rgba(177, 220, 220, .16);
+      transition: box-shadow .3s;
+    }
+
+    .globe-glass::before {
+      position: absolute;
+      z-index: 5;
+      top: 15px;
+      left: 21px;
+      width: 25px;
+      height: 77px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0));
+      content: "";
+      transform: rotate(22deg);
+    }
+
+    .globe-base {
+      position: relative;
+      display: block;
+      width: 130px;
+      height: 31px;
+      margin-top: -3px;
+      border: 1px solid rgba(255, 228, 174, .4);
+      border-radius: 8px 8px 14px 14px;
+      background: linear-gradient(180deg, #d6a05d, #9a5c40);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, .2);
+    }
+
+    .globe-base::before {
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      width: calc(100% + 8px);
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f1cf8b, #b57849);
+      content: "";
+    }
+
+    .globe-moon {
+      position: absolute;
+      top: 24px;
+      right: 33px;
+      color: #ffe6a6;
+      font: 28px/1 Georgia, serif;
+      text-shadow: 0 0 12px rgba(255, 225, 160, .8);
+    }
+
+    .globe-ground {
+      position: absolute;
+      z-index: 1;
+      bottom: -34px;
+      left: -22px;
+      width: 220px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fffdf4, #cbdedb);
+      box-shadow: 0 -3px 14px rgba(255, 255, 255, .28);
+    }
+
+    .globe-cabin {
+      position: absolute;
+      z-index: 2;
+      bottom: 39px;
+      left: 35px;
+      width: 43px;
+      height: 27px;
+      border: 1px solid rgba(87, 48, 39, .35);
+      border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(90deg, #bf7654, #df9c6a);
+      box-shadow: 0 0 12px rgba(255, 196, 118, .24);
+    }
+
+    .globe-cabin::before {
+      position: absolute;
+      top: -13px;
+      left: -6px;
+      width: 53px;
+      height: 16px;
+      background: #8d4a42;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      content: "";
+    }
+
+    .globe-cabin::after {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 1px;
+      background: #ffe59a;
+      box-shadow: 17px 0 0 -1px #ffe59a;
+      content: "";
+    }
+
+    .globe-tree {
+      position: absolute;
+      z-index: 2;
+      right: 31px;
+      bottom: 36px;
+      color: #24523f;
+      font: 39px/1 system-ui, sans-serif;
+      filter: drop-shadow(0 3px 2px rgba(21, 48, 39, .25));
+    }
+
+    .globe-flake {
+      position: absolute;
+      z-index: 3;
+      top: -14px;
+      color: #fffdf5;
+      font: 10px/1 system-ui, sans-serif;
+      text-shadow: 0 0 5px rgba(255, 255, 255, .85);
+      animation: globe-snow 3s linear infinite;
+    }
+
+    .globe-flake.f1 { left: 20%; animation-delay: -.3s; }
+    .globe-flake.f2 { left: 37%; animation-delay: -1.7s; animation-duration: 3.4s; }
+    .globe-flake.f3 { left: 56%; animation-delay: -.9s; animation-duration: 2.6s; }
+    .globe-flake.f4 { left: 76%; animation-delay: -2.2s; animation-duration: 3.7s; }
+    .globe-flake.f5 { left: 87%; animation-delay: -1.1s; animation-duration: 2.8s; }
+    .globe-flake.f6 { left: 29%; animation-delay: -2.7s; animation-duration: 3.2s; }
+
+    .snowglobe.shaking .globe-glass {
+      animation: globe-shake .65s ease-in-out 2;
+      box-shadow:
+        inset 9px 5px 22px rgba(255, 255, 255, .3),
+        inset -12px -10px 24px rgba(9, 31, 35, .3),
+        0 0 45px rgba(203, 236, 238, .48);
+    }
+
+    .snowglobe.shaking .globe-flake { animation-name: globe-swirl; animation-duration: .8s; }
+
+    .snowglobe-caption {
+      margin: 11px 0 0;
+      color: rgba(255, 248, 233, .65);
+      font: .78rem/1.5 system-ui, sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .snowglobe-caption span { color: var(--gold); }
+
+    .memory-section {
+      width: min(440px, 100%);
+      margin-top: 42px;
+      padding: 28px 22px 24px;
+      border: 1px solid rgba(245, 210, 138, .2);
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 248, 233, .075), rgba(255, 248, 233, .025));
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .06);
+    }
+
+    .memory-heading { max-width: 360px; margin: 0 auto; }
+    .memory-heading .eyebrow { margin-bottom: 8px; font-size: .6rem; }
+    .memory-heading h2 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.15rem); font-weight: 400; letter-spacing: -.035em; }
+    .memory-description { margin: 9px 0 0; color: rgba(255, 248, 233, .67); font: .84rem/1.6 system-ui, sans-serif; }
+
+    .memory-panel { margin-top: 22px; }
+
+    .memory-stats {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2px 12px;
+      border-bottom: 1px solid rgba(255, 248, 233, .13);
+      font: .68rem/1.4 system-ui, sans-serif;
+      text-align: left;
+    }
+
+    .memory-stat { display: grid; gap: 3px; }
+    .memory-stat span { color: rgba(255, 248, 233, .5); }
+    .memory-stat strong { color: var(--gold); font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .memory-status {
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      margin: 9px 0 10px;
+      color: rgba(255, 248, 233, .86);
+      font: .8rem/1.45 system-ui, sans-serif;
+    }
+
+    .memory-board {
+      display: grid;
+      width: max-content;
+      grid-template-columns: repeat(2, 82px);
+      gap: 12px;
+      margin: 0 auto 18px;
+    }
+
+    .memory-pad {
+      display: grid;
+      width: 82px;
+      height: 82px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 50%;
+      background: var(--light-wash);
+      color: var(--light-color);
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: inset 0 2px 9px rgba(255, 255, 255, .06), 0 8px 18px rgba(0, 0, 0, .13);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .memory-pad[data-light="gold"] { --light-color: #f5d28a; --light-wash: rgba(245, 210, 138, .12); }
+    .memory-pad[data-light="coral"] { --light-color: #e58d73; --light-wash: rgba(229, 141, 115, .12); }
+    .memory-pad[data-light="sage"] { --light-color: #a4c295; --light-wash: rgba(164, 194, 149, .12); }
+    .memory-pad[data-light="frost"] { --light-color: #a9d0d1; --light-wash: rgba(169, 208, 209, .12); }
+
+    .memory-pad:hover:not(:disabled) { transform: translateY(-2px); }
+    .memory-pad:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+    .memory-pad:disabled { cursor: default; }
+
+    .memory-pad.is-lit {
+      transform: scale(1.08);
+      border-color: transparent;
+      background: var(--light-color);
+      color: #23392f;
+      box-shadow: 0 0 27px color-mix(in srgb, var(--light-color), transparent 35%);
+    }
+
+    .memory-symbol { font-size: 1.65rem; line-height: 1; text-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+    .memory-pad.is-lit .memory-symbol { text-shadow: none; }
+
+    .memory-start { min-width: 168px; }
+    .memory-note { margin: 12px 0 0; color: rgba(255, 248, 233, .42); font: .65rem/1.5 system-ui, sans-serif; }
+
+    footer {
+      margin-top: 12px;
+      color: rgba(255, 248, 233, .5);
+      font: .72rem/1.5 system-ui, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    @keyframes sway { 0%, 100% { transform: translateX(-50%) rotate(-1deg); } 50% { transform: translateX(-50%) rotate(1deg); } }
+    @keyframes twinkle { from { opacity: .65; filter: drop-shadow(0 0 4px rgba(255, 215, 132, .35)); } to { opacity: 1; filter: drop-shadow(0 0 13px rgba(255, 215, 132, .95)); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+    @keyframes firework {
+      0% { opacity: 0; translate: 0 0; transform: translate(-50%, -50%) scale(.2); }
+      14% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; translate: var(--travel-x) var(--travel-y); transform: translate(-50%, -50%) rotate(var(--spin)) scale(.35); }
+    }
+    @keyframes celebration-flash { 15% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes globe-snow {
+      0% { opacity: 0; transform: translate3d(0, -6px, 0) rotate(0); }
+      15% { opacity: .9; }
+      100% { opacity: 0; transform: translate3d(12px, 185px, 0) rotate(160deg); }
+    }
+    @keyframes globe-swirl {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0) scale(.6); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(24px, 110px, 0) rotate(300deg) scale(1.3); }
+    }
+    @keyframes globe-shake {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      25% { transform: translateX(-5px) rotate(-4deg); }
+      75% { transform: translateX(5px) rotate(4deg); }
+    }
+
+    @media (max-height: 760px) {
+      main { padding-top: 24px; }
+      .scene { height: 250px; transform: scale(.86); margin: -5px 0 -12px; }
+    }
+
+    @media (max-width: 420px) {
+      .intro { font-size: .92rem; }
+      .scene { margin-top: 5px; }
+      .button { padding: 0 16px; }
+      .memory-section { margin-top: 34px; padding: 24px 18px 20px; }
+      .memory-board { grid-template-columns: repeat(2, 76px); gap: 10px; }
+      .memory-pad { width: 76px; height: 76px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .snowglobe *, .snowglobe, .memory-pad { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="celebration" aria-hidden="true"></div>
+  <main>
+    <p class="eyebrow">Une petite magie d’hiver</p>
+    <h1>Joyeux <span>Noël</span></h1>
+    <p class="intro">Que cette journée soit douce, lumineuse et remplie de beaux moments avec ceux que tu aimes.</p>
+
+    <div class="scene" aria-label="Un sapin de Noël décoré">
+      <div class="halo"></div>
+      <div class="tree">
+        <span class="star" aria-hidden="true">✦</span>
+        <svg class="tree-art" viewBox="0 0 300 320" aria-hidden="true">
+          <defs>
+            <linearGradient id="pine-deep" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#527e5e"/>
+              <stop offset=".52" stop-color="#285440"/>
+              <stop offset="1" stop-color="#173d32"/>
+            </linearGradient>
+            <linearGradient id="pine-mid" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#67916a"/>
+              <stop offset=".55" stop-color="#37694d"/>
+              <stop offset="1" stop-color="#214835"/>
+            </linearGradient>
+            <linearGradient id="pine-top" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#81a978"/>
+              <stop offset=".55" stop-color="#4c7b59"/>
+              <stop offset="1" stop-color="#315d43"/>
+            </linearGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#654633"/>
+              <stop offset=".48" stop-color="#a8784f"/>
+              <stop offset="1" stop-color="#684632"/>
+            </linearGradient>
+            <filter id="bulb-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <path d="M135 245h30v58h-30z" fill="url(#wood)"/>
+          <path d="M150 28 136 52l10-3-23 27 13-3-25 30 17-4-31 34 31-4-22 23 44-8 44 8-22-23 31 4-31-34 17 4-25-30 13 3-23-27 10 3z" fill="url(#pine-top)"/>
+          <path d="M150 70 132 101l13-4-28 34 16-4-34 39 23-5-42 45 45-8-27 28 52-9 52 9-27-28 45 8-42-45 23 5-34-39 16 4-28-34 13 4z" fill="url(#pine-mid)"/>
+          <path d="m150 110-23 37 17-5-34 42 21-5-44 48 36-8-39 42 66-12 66 12-39-42 36 8-44-48 21 5-34-42 17 5z" fill="url(#pine-deep)"/>
+          <path d="M150 31 139 51m-12 27 13-3m-31 34 17-4m-31 38 29-4m-34 47 37-7m-38 49 43-8m18-192 11 20m12 27-13-3m31 34-17-4m31 38-29-4m34 47-37-7m38 49-43-8" fill="none" stroke="#a8c397" stroke-linecap="round" stroke-opacity=".33" stroke-width="2"/>
+          <path class="garland" d="M132 91c15 14 29 14 43 0M115 153c23 17 47 17 70 0m-91 67c34 22 70 22 106 0" fill="none" stroke="#f4d28e" stroke-linecap="round" stroke-opacity=".8" stroke-width="2"/>
+          <g class="bulbs" filter="url(#bulb-glow)">
+            <circle cx="139" cy="96" r="3" fill="#ffe5a0"/>
+            <circle cx="165" cy="98" r="3" fill="#f3a77d"/>
+            <circle cx="130" cy="157" r="3.5" fill="#f3a77d"/>
+            <circle cx="157" cy="161" r="3.5" fill="#ffe5a0"/>
+            <circle cx="184" cy="155" r="3.5" fill="#e58d73"/>
+            <circle cx="119" cy="218" r="4" fill="#ffe5a0"/>
+            <circle cx="150" cy="223" r="4" fill="#e58d73"/>
+            <circle cx="181" cy="216" r="4" fill="#ffe5a0"/>
+          </g>
+          <path d="M80 240c33 6 107 6 140 0" fill="none" stroke="#dce8d2" stroke-linecap="round" stroke-opacity=".65" stroke-width="3"/>
+        </svg>
+        <button class="ornament o1" aria-label="Décoration rouge du sapin"></button>
+        <button class="ornament o2" aria-label="Décoration dorée du sapin"></button>
+        <button class="ornament o3" aria-label="Décoration du sapin"></button>
+        <button class="ornament o4" aria-label="Décoration du sapin"></button>
+        <button class="ornament o5" aria-label="Décoration du sapin"></button>
+        <button class="ornament o6" aria-label="Décoration du sapin"></button>
+        <button class="ornament o7" aria-label="Décoration du sapin"></button>
+      </div>
+      <span class="gift" aria-hidden="true">🎁</span>
+      <span class="gift gift-small" aria-hidden="true">🎁</span>
+    </div>
+
+    <div class="actions">
+      <button class="button primary" id="giftButton">Ouvrir mon cadeau <span aria-hidden="true">✧</span></button>
+      <button class="button" id="lightsButton" aria-pressed="true">Éteindre les lumières</button>
+    </div>
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+    <section class="snowglobe-section" aria-label="Boule à neige de Noël interactive">
+      <button class="snowglobe" id="snowglobe" type="button" aria-label="Secouer la boule à neige" aria-describedby="snowglobeCaption">
+        <span class="globe-glass" aria-hidden="true">
+          <span class="globe-moon">☾</span>
+          <span class="globe-cabin"></span>
+          <span class="globe-tree">🎄</span>
+          <span class="globe-ground"></span>
+          <span class="globe-flake f1">✦</span>
+          <span class="globe-flake f2">❄</span>
+          <span class="globe-flake f3">✧</span>
+          <span class="globe-flake f4">❄</span>
+          <span class="globe-flake f5">✦</span>
+          <span class="globe-flake f6">❄</span>
+        </span>
+        <span class="globe-base" aria-hidden="true"></span>
+      </button>
+      <p class="snowglobe-caption" id="snowglobeCaption">Clique sur la boule pour déclencher une tempête de neige <span>✦</span></p>
+    </section>
+
+    <section class="memory-section" aria-labelledby="memory-title">
+      <header class="memory-heading">
+        <p class="eyebrow">Le petit défi de Noël</p>
+        <h2 id="memory-title">La ronde des lumières</h2>
+        <p class="memory-description">Observe la séquence, puis reproduis-la. À chaque tour, une lumière s’ajoute à la guirlande.</p>
+      </header>
+      <div class="memory-panel">
+        <div class="memory-stats" aria-label="Statistiques du jeu">
+          <div class="memory-stat"><span>Meilleure série</span><strong id="memory-best">0</strong></div>
+          <div class="memory-stat"><span>Étape</span><strong id="memory-round">0</strong></div>
+        </div>
+        <p class="memory-status" id="memory-status" role="status" aria-live="polite">On rallume les lumières ?</p>
+        <div class="memory-board" role="group" aria-label="Lumières de la guirlande">
+          <button class="memory-pad" type="button" data-light="gold" aria-label="Lumière dorée"><span class="memory-symbol" aria-hidden="true">✦</span></button>
+          <button class="memory-pad" type="button" data-light="coral" aria-label="Lumière corail"><span class="memory-symbol" aria-hidden="true">✧</span></button>
+          <button class="memory-pad" type="button" data-light="sage" aria-label="Lumière verte"><span class="memory-symbol" aria-hidden="true">❄</span></button>
+          <button class="memory-pad" type="button" data-light="frost" aria-label="Lumière givrée"><span class="memory-symbol" aria-hidden="true">✳</span></button>
+        </div>
+        <button class="button primary memory-start" id="memory-start" type="button">Lancer le défi</button>
+        <p class="memory-note">Ton meilleur score est gardé pour la prochaine fois.</p>
+      </div>
+    </section>
+    <footer>Fait avec un peu de magie ✨</footer>
+  </main>
+
+  <script>
+    const canvas = document.querySelector(".snow");
+    const context = canvas.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let flakes = [];
+    let width = 0;
+    let height = 0;
+
+    function resizeSnow() {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      flakes = Array.from({ length: Math.min(110, Math.floor(width / 9)) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 2 + .5,
+        speed: Math.random() * .8 + .35,
+        drift: (Math.random() - .5) * .45,
+        opacity: Math.random() * .55 + .25
+      }));
+      if (reducedMotion) drawSnow();
+    }
+
+    function drawSnow() {
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = "#fff";
+      for (const flake of flakes) {
+        context.globalAlpha = flake.opacity;
+        context.beginPath();
+        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fill();
+        if (!reducedMotion) {
+          flake.y += flake.speed;
+          flake.x += flake.drift;
+          if (flake.y > height + 4) {
+            flake.y = -4;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x < -4) flake.x = width + 4;
+          if (flake.x > width + 4) flake.x = -4;
+        }
+      }
+      context.globalAlpha = 1;
+      if (!reducedMotion) requestAnimationFrame(drawSnow);
+    }
+
+    resizeSnow();
+    if (!reducedMotion) drawSnow();
+    window.addEventListener("resize", resizeSnow);
+
+    const message = document.querySelector("#message");
+    const giftButton = document.querySelector("#giftButton");
+    const lightsButton = document.querySelector("#lightsButton");
+    const tree = document.querySelector(".tree");
+    const celebration = document.querySelector(".celebration");
+    const snowglobe = document.querySelector("#snowglobe");
+    let giftOpened = false;
+    let snowglobeTimeout;
+
+    function launchCelebration() {
+      if (reducedMotion) return;
+
+      const sceneBounds = document.querySelector(".scene").getBoundingClientRect();
+      const centerX = sceneBounds.left + sceneBounds.width / 2;
+      const centerY = sceneBounds.top + sceneBounds.height * .45;
+      const colors = ["#ffe5a0", "#f3a77d", "#e58d73", "#fff8e9", "#8dbb8b"];
+      celebration.classList.remove("active");
+      void celebration.offsetWidth;
+      celebration.classList.add("active");
+      window.setTimeout(() => celebration.classList.remove("active"), 850);
+
+      for (let burst = 0; burst < 3; burst++) {
+        window.setTimeout(() => {
+          for (let index = 0; index < 22; index++) {
+            const particle = document.createElement("span");
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 55 + Math.random() * 145;
+            const isStar = Math.random() < .28;
+            particle.className = isStar
+              ? "celebration-particle is-star"
+              : "celebration-particle";
+            if (isStar) particle.textContent = "✦";
+            particle.style.left = `${centerX + (burst - 1) * 55}px`;
+            particle.style.top = `${centerY + (Math.random() - .5) * 45}px`;
+            particle.style.setProperty("--travel-x", `${Math.cos(angle) * distance}px`);
+            particle.style.setProperty("--travel-y", `${Math.sin(angle) * distance}px`);
+            particle.style.setProperty("--spin", `${Math.random() * 500 - 250}deg`);
+            particle.style.setProperty("--particle-color", colors[Math.floor(Math.random() * colors.length)]);
+            celebration.append(particle);
+            window.setTimeout(() => particle.remove(), 1400);
+          }
+        }, burst * 150);
+      }
+    }
+
+    giftButton.addEventListener("click", () => {
+      giftOpened = !giftOpened;
+      message.textContent = giftOpened
+        ? "Surprise !  🎁"
+        : "";
+      message.classList.toggle("visible", giftOpened);
+      if (giftOpened) launchCelebration();
+      giftButton.innerHTML = giftOpened
+        ? 'Refermer le cadeau <span aria-hidden="true">✧</span>'
+        : 'Ouvrir mon cadeau <span aria-hidden="true">✧</span>';
+    });
+
+    lightsButton.addEventListener("click", () => {
+      const lightsAreOn = lightsButton.getAttribute("aria-pressed") === "true";
+      lightsButton.setAttribute("aria-pressed", String(!lightsAreOn));
+      lightsButton.textContent = lightsAreOn ? "Allumer les lumières" : "Éteindre les lumières";
+      tree.classList.toggle("lights-off", lightsAreOn);
+    });
+
+    snowglobe.addEventListener("click", () => {
+      snowglobe.classList.remove("shaking");
+      void snowglobe.offsetWidth;
+      snowglobe.classList.add("shaking");
+      window.clearTimeout(snowglobeTimeout);
+      snowglobeTimeout = window.setTimeout(() => snowglobe.classList.remove("shaking"), 1400);
+    });
+
+    document.querySelectorAll(".ornament").forEach((ornament) => {
+      ornament.addEventListener("click", () => {
+        ornament.animate(
+          [{ transform: "scale(1)" }, { transform: "scale(1.8)" }, { transform: "scale(1)" }],
+          { duration: 420, easing: "ease-out" }
+        );
+      });
+    });
+
+    const memoryPads = [...document.querySelectorAll(".memory-pad")];
+    const memoryBestLabel = document.querySelector("#memory-best");
+    const memoryRoundLabel = document.querySelector("#memory-round");
+    const memoryStatus = document.querySelector("#memory-status");
+    const memoryStart = document.querySelector("#memory-start");
+    const memoryLabels = memoryPads.map((pad) => pad.getAttribute("aria-label"));
+    const memoryTimers = [];
+    const memoryBestKey = "noel-2026-memory-best";
+    let memoryBest = 0;
+    let memorySequence = [];
+    let memoryInputIndex = 0;
+    let memoryActive = false;
+    let memoryLocked = false;
+
+    try {
+      memoryBest = Number(localStorage.getItem(memoryBestKey)) || 0;
+    } catch (error) {
+      console.warn("Le record du jeu ne peut pas être lu dans ce navigateur.", error);
+    }
+    memoryBestLabel.textContent = String(memoryBest);
+
+    function clearMemoryTimers() {
+      while (memoryTimers.length) window.clearTimeout(memoryTimers.pop());
+      memoryPads.forEach((pad) => pad.classList.remove("is-lit"));
+    }
+
+    function scheduleMemory(callback, delay) {
+      let timerId;
+      timerId = window.setTimeout(() => {
+        const timerIndex = memoryTimers.indexOf(timerId);
+        if (timerIndex !== -1) memoryTimers.splice(timerIndex, 1);
+        callback();
+      }, delay);
+      memoryTimers.push(timerId);
+    }
+
+    function lightMemoryPad(index) {
+      const pad = memoryPads[index];
+      pad.classList.add("is-lit");
+      scheduleMemory(() => pad.classList.remove("is-lit"), 360);
+    }
+
+    function playMemorySequence() {
+      memoryLocked = true;
+      memoryInputIndex = 0;
+      memoryStatus.textContent = "Observe bien les lumières…";
+      memorySequence.forEach((padIndex, index) => {
+        scheduleMemory(() => {
+          lightMemoryPad(padIndex);
+          memoryStatus.textContent = memoryLabels[padIndex];
+        }, 520 + index * 650);
+      });
+      scheduleMemory(() => {
+        memoryLocked = false;
+        memoryStatus.textContent = "À toi de jouer !";
+      }, memorySequence.length * 650 + 650);
+    }
+
+    function beginMemoryRound() {
+      if (!memoryActive) return;
+      memorySequence.push(Math.floor(Math.random() * memoryPads.length));
+      memoryRoundLabel.textContent = String(memorySequence.length).padStart(2, "0");
+      playMemorySequence();
+    }
+
+    function startMemoryGame() {
+      clearMemoryTimers();
+      memorySequence = [];
+      memoryInputIndex = 0;
+      memoryActive = true;
+      memoryLocked = true;
+      memoryRoundLabel.textContent = "00";
+      memoryStatus.textContent = "La guirlande s’allume…";
+      memoryStart.textContent = "Recommencer";
+      beginMemoryRound();
+    }
+
+    memoryStart.addEventListener("click", startMemoryGame);
+    memoryPads.forEach((pad, index) => {
+      pad.addEventListener("click", () => {
+        if (!memoryActive || memoryLocked) return;
+        lightMemoryPad(index);
+        if (index !== memorySequence[memoryInputIndex]) {
+          const completedRounds = Math.max(memorySequence.length - 1, 0);
+          memoryActive = false;
+          memoryLocked = false;
+          memoryRoundLabel.textContent = String(completedRounds).padStart(2, "0");
+          memoryStatus.textContent = completedRounds
+            ? `La guirlande s’est emmêlée à l’étape ${completedRounds}. On retente ?`
+            : "La première lumière s’est éteinte. On retente ?";
+          memoryStart.textContent = "Rejouer";
+          return;
+        }
+
+        memoryInputIndex++;
+        if (memoryInputIndex !== memorySequence.length) return;
+
+        if (memorySequence.length > memoryBest) {
+          memoryBest = memorySequence.length;
+          memoryBestLabel.textContent = String(memoryBest);
+          try {
+            localStorage.setItem(memoryBestKey, String(memoryBest));
+          } catch (error) {
+            console.warn("Le record du jeu ne peut pas être enregistré dans ce navigateur.", error);
+          }
+          memoryStatus.textContent = "Nouvelle meilleure série !";
+        } else {
+          memoryStatus.textContent = "Bien joué, la guirlande continue.";
+        }
+        memoryLocked = true;
+        scheduleMemory(beginMemoryRound, 850);
+      });
+    });
+  </script>
+</body>
+</html>
